@@ -1,0 +1,58 @@
+INFO  [2026-06-21 19:09:52,358] org.eclipse.jetty.util.log: Logging initialized @574ms to org.eclipse.jetty.util.log.Slf4jLog
+INFO  [2026-06-21 19:09:52,384] io.dropwizard.server.DefaultServerFactory: Registering jersey handler with root path prefix: /
+INFO  [2026-06-21 19:09:52,385] io.dropwizard.server.DefaultServerFactory: Registering admin handler with root path prefix: /
+INFO  [2026-06-21 19:09:52,413] com.zaxxer.hikari.HikariDataSource: HikariPool-1 - Starting...
+INFO  [2026-06-21 19:09:52,482] com.zaxxer.hikari.pool.HikariPool: HikariPool-1 - Added connection org.mariadb.jdbc.Connection@19b047fe
+INFO  [2026-06-21 19:09:52,482] com.zaxxer.hikari.HikariDataSource: HikariPool-1 - Start completed.
+INFO  [2026-06-21 19:09:52,587] io.dropwizard.server.ServerFactory: Starting dropwizard-starter-project
+INFO  [2026-06-21 19:09:52,617] org.eclipse.jetty.setuid.SetUIDListener: Opened application@3c78e551{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+INFO  [2026-06-21 19:09:52,617] org.eclipse.jetty.setuid.SetUIDListener: Opened admin@7f1ef916{HTTP/1.1, (http/1.1)}{0.0.0.0:8081}
+INFO  [2026-06-21 19:09:52,617] org.eclipse.jetty.server.Server: jetty-9.4.50.v20221201; built: 2022-12-01T22:07:03.915Z; git: da9a0b30691a45daf90a9f17b5defa2f1434f882; jvm 17.0.17+0
+
+INFO  [2026-06-21 19:09:52,765] io.dropwizard.jersey.DropwizardResourceConfig: The following paths were found for the configured resources:
+
+    GET     /api/aero/{key} (org.example.web.SampleResource)
+    POST    /api/aero/{key} (org.example.web.SampleResource)
+    GET     /api/ping (org.example.web.SampleResource)
+    POST    /api/query (org.example.web.SampleResource)
+    POST    /api/rmq/publish (org.example.web.SampleResource)
+    GET     /api/users (org.example.web.SampleResource)
+    POST    /api/users (org.example.web.SampleResource)
+    DELETE  /api/users/{id} (org.example.web.SampleResource)
+    GET     /api/users/{id} (org.example.web.SampleResource)
+    GET     /openapi.{type:json|yaml} (io.swagger.v3.jaxrs2.integration.resources.OpenApiResource)
+    GET     /swagger (org.example.web.SwaggerUiResource)
+
+INFO  [2026-06-21 19:09:52,766] org.eclipse.jetty.server.handler.ContextHandler: Started i.d.j.MutableServletContextHandler@44b940a2{/,null,AVAILABLE}
+INFO  [2026-06-21 19:09:52,767] io.dropwizard.setup.AdminEnvironment: tasks = 
+
+    POST    /tasks/log-level (io.dropwizard.servlets.tasks.LogConfigurationTask)
+    POST    /tasks/gc (io.dropwizard.servlets.tasks.GarbageCollectionTask)
+
+WARN  [2026-06-21 19:09:52,767] io.dropwizard.setup.AdminEnvironment: 
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!    THIS APPLICATION HAS NO HEALTHCHECKS. THIS MEANS YOU WILL NEVER KNOW      !
+!     IF IT DIES IN PRODUCTION, WHICH MEANS YOU WILL NEVER KNOW IF YOU'RE      !
+!    LETTING YOUR USERS DOWN. YOU SHOULD ADD A HEALTHCHECK FOR EACH OF YOUR    !
+!         APPLICATION'S DEPENDENCIES WHICH FULLY (BUT LIGHTLY) TESTS IT.       !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+INFO  [2026-06-21 19:09:52,767] org.eclipse.jetty.server.handler.ContextHandler: Started i.d.j.MutableServletContextHandler@380ce5a3{/,null,AVAILABLE}
+INFO  [2026-06-21 19:09:52,771] org.eclipse.jetty.server.AbstractConnector: Started application@3c78e551{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+INFO  [2026-06-21 19:09:52,771] org.eclipse.jetty.server.AbstractConnector: Started admin@7f1ef916{HTTP/1.1, (http/1.1)}{0.0.0.0:8081}
+INFO  [2026-06-21 19:09:52,771] org.eclipse.jetty.server.Server: Started @987ms
+WARN  [2026-06-21 19:10:08,257] org.mariadb.jdbc.message.server.ErrorPacket: Error: 1146-42S02: Table 'demo.users' doesn't exist
+[0:0:0:0:0:0:0:1] - - [21/Jun/2026:19:10:08 +0000] "POST /api/query HTTP/1.1" 500 112 "-" "curl/8.7.1" 57
+WARN  [2026-06-21 19:10:08,289] org.mariadb.jdbc.message.server.ErrorPacket: Error: 1146-42S02: Table 'demo.users' doesn't exist
+[0:0:0:0:0:0:0:1] - - [21/Jun/2026:19:10:08 +0000] "POST /api/query HTTP/1.1" 500 112 "-" "curl/8.7.1" 5
+WARN  [2026-06-21 19:10:08,305] org.mariadb.jdbc.message.server.ErrorPacket: Error: 1146-42S02: Table 'demo.users' doesn't exist
+[0:0:0:0:0:0:0:1] - - [21/Jun/2026:19:10:08 +0000] "POST /api/query HTTP/1.1" 500 112 "-" "curl/8.7.1" 4
+WARN  [2026-06-21 19:10:08,321] org.mariadb.jdbc.message.server.ErrorPacket: Error: 1146-42S02: Table 'demo.users' doesn't exist
+[0:0:0:0:0:0:0:1] - - [21/Jun/2026:19:10:08 +0000] "POST /api/query HTTP/1.1" 500 112 "-" "curl/8.7.1" 5
+INFO  [2026-06-21 20:10:25,063] org.eclipse.jetty.server.AbstractConnector: Stopped application@3c78e551{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+INFO  [2026-06-21 20:10:25,068] org.eclipse.jetty.server.AbstractConnector: Stopped admin@7f1ef916{HTTP/1.1, (http/1.1)}{0.0.0.0:8081}
+INFO  [2026-06-21 20:10:25,073] org.eclipse.jetty.server.handler.ContextHandler: Stopped i.d.j.MutableServletContextHandler@380ce5a3{/,null,STOPPED}
+INFO  [2026-06-21 20:10:25,115] org.eclipse.jetty.server.handler.ContextHandler: Stopped i.d.j.MutableServletContextHandler@44b940a2{/,null,STOPPED}
+INFO  [2026-06-21 20:10:25,149] com.zaxxer.hikari.HikariDataSource: HikariPool-1 - Shutdown initiated...
+INFO  [2026-06-21 20:10:25,158] com.zaxxer.hikari.HikariDataSource: HikariPool-1 - Shutdown completed.

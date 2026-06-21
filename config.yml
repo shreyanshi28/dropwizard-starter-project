@@ -1,0 +1,53 @@
+applicationName: "dropwizard-starter"
+
+logging:
+  level: INFO
+
+  loggers:
+    org.example:
+      level: DEBUG
+
+  appenders:
+    - type: console
+
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+
+  adminConnectors:
+    - type: http
+      port: 8081
+
+database:
+  url: "jdbc:mariadb://localhost:3306/demo"
+  user: "root"
+  password: "root"
+
+  maxPoolSize: 10
+  minIdle: 2
+  connectionTimeoutMs: 30000
+  idleTimeoutMs: 600000
+  maxLifetimeMs: 1800000
+
+rabbitmq:
+  host: "localhost"
+  port: 5672
+  user: "guest"
+  password: "guest"
+
+aerospike:
+  host: localhost
+  port: 3000
+
+  sets:
+
+    USER_CACHE:
+      namespace: test
+      setName: user_cache
+      ttlSeconds: 86400
+
+    ORDER_CACHE:
+      namespace: test
+      setName: order_cache
+      ttlSeconds: 3600
