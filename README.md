@@ -1,36 +1,209 @@
-Dropwizard starter project
+# Transaction Management System
 
-This project demonstrates a minimal Dropwizard application (Java 17) wired to MariaDB, RabbitMQ and Aerospike and exposing a small REST API and Swagger UI. Database persistence uses Hibernate-backed repositories, with wallets exposed through a dedicated resource.
+A fintech transaction processing system built using Java, Dropwizard, Hibernate, MariaDB, and Aerospike.
 
-Prerequisites
-- Java 17
-- Maven
-- Local docker services (MariaDB, RabbitMQ, Aerospike) running on default ports. The provided `config.yml` uses dummy credentials; update as needed.
+Supports account-to-account fund transfers with extensible architecture for future transaction types such as deposits, withdrawals, refunds, and reversals.
 
-Run
+---
 
-Build:
-```shell
-mvn clean package -DskipTests
+## Tech Stack
+
+* Java 21
+* Dropwizard
+* Guice
+* Hibernate / JPA
+* MariaDB
+* Aerospike
+* Maven
+* Docker
+
+---
+
+## Features
+
+* Account-to-Account Transfer
+* Idempotent APIs
+* Double Entry Ledger
+* Pessimistic Account Locking
+* Validation Framework
+* Extensible Transaction Strategies
+* Transaction Lifecycle Management
+
+---
+
+## Architecture
+
+```text
+REST Resource
+      |
+TransactionService
+      |
+TransactionProcessor
+      |
++-------------------------+
+|                         |
+Validation Chain     Strategy Factory
+                          |
+                    Transaction Strategy
+                          |
+                    Repository Layer
+                          |
+                     MariaDB
 ```
 
-Run the server using the provided `config.yml`:
-```shell
-java -jar target/dropwizard-starter-project-1.0-SNAPSHOT.jar server config.yml
+### Design Patterns
+
+* Strategy Pattern
+* Factory Pattern
+* Chain of Responsibility
+* Template Method
+* Repository Pattern
+* Dependency Injection
+
+---
+
+## Transaction Flow
+
+```text
+Request
+   |
+Idempotency Check
+   |
+Create Transaction
+(PENDING)
+   |
+Lock Accounts
+   |
+Validate
+   |
+Execute Strategy
+   |
+Create Ledger Entries
+   |
+Update Balances
+   |
+Mark COMPLETED
+   |
+Commit
 ```
 
-Endpoints
-- GET /demo/ping -> health check
-- POST /wallets -> create wallet {"userId":"..."}
-- GET /wallets -> list wallets
-- GET /wallets/{id} -> fetch wallet by id
-- GET /wallets/by-user/{userId} -> fetch wallet by user id
-- POST /demo/rmq/publish -> publish a sample message payload
-- POST /demo/cache/users/{id} -> store a cache document
-- GET /demo/cache/users/{id} -> retrieve a cache document
+---
 
-Swagger UI is available at http://localhost:8080/swagger (loads /openapi.json)
+## Database Tables
 
-Notes
-- Update `config.yml` with real connection details for your local Docker services. The application attempts to create the `wallets` table in MariaDB on startup.
+### Accounts
 
+Stores account information and current balance.
+
+### Transactions
+
+Stores transaction lifecycle and status.
+
+### Ledger Entries
+
+Stores immutable accounting records.
+
+---
+
+## Concurrency & Consistency
+
+### Balance Protection
+
+Uses:
+
+```java
+LockModeType.PESSIMISTIC_WRITE
+```
+
+to prevent:
+
+* Double spending
+* Lost updates
+* Race conditions
+
+### Deadlock Prevention
+
+Accounts are always locked in sorted order.
+
+---
+
+## Idempotency
+
+Request retries are handled using:
+
+```text
+requestId
+```
+
+Protection layers:
+
+1. Aerospike Cache
+2. Unique requestId constraint in MariaDB
+
+---
+
+## Local Setup
+
+### Start MariaDB
+
+```bash
+docker run -d \
+--name mariadb \
+-e MARIADB_ROOT_PASSWORD=<PWD> \
+-e MARIADB_DATABASE=demo \
+-p 3306:3306 \
+mariadb:11
+```
+
+### Start Aerospike
+
+```bash
+docker run -d \
+--name aerospike \
+-p 3000:3000 \
+aerospike/aerospike-server
+```
+
+---
+
+## Build & Run
+
+```bash
+sh run.sh build
+sh run.sh run
+Swagger should be available at http://localhost:8080/swagger
+```
+
+
+---
+
+## Sample API
+
+### Transfer Funds
+
+```http
+POST /transactions/transfer
+```
+
+Request
+
+```json
+{
+  "requestId": "REQ-123",
+  "sourceAccountId": "ACC-001",
+  "destinationAccountId": "ACC-002",
+  "amount": 100.00
+}
+```
+
+Response
+
+```json
+{
+  "transactionId": "TXN-001",
+  "status": "COMPLETED",
+  "message": "Transfer successful"
+}
+```
+
+---

@@ -2,10 +2,12 @@ package org.example;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.dropwizard.Configuration;
+import lombok.Data;
+import lombok.Getter;
 import org.example.config.AerospikeConfig;
 import org.example.config.DatabaseConfig;
-import org.example.config.RabbitMqConfig;
 
+@Getter
 public class AppConfiguration extends Configuration {
 
     @JsonProperty
@@ -14,26 +16,7 @@ public class AppConfiguration extends Configuration {
     @JsonProperty
     private DatabaseConfig database;
 
-    @JsonProperty
-    private RabbitMqConfig rabbitmq;
 
     @JsonProperty
     private AerospikeConfig aerospike;
-
-
-    public String getApplicationName() {
-        return applicationName;
-    }
-
-    public DatabaseConfig getDatabase() {
-        return database;
-    }
-
-    public RabbitMqConfig getRabbitmq() {
-        return rabbitmq;
-    }
-
-    public AerospikeConfig getAerospike() {
-        return aerospike;
-    }
 }

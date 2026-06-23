@@ -9,11 +9,11 @@ import io.dropwizard.setup.Bootstrap;
 import io.dropwizard.setup.Environment;
 import io.swagger.v3.jaxrs2.integration.resources.OpenApiResource;
 import io.swagger.v3.oas.integration.SwaggerConfiguration;
-import org.example.messaging.RabbitMqService;
+import org.example.models.error.GenericExceptionMapper;
+import org.example.models.error.ServiceExceptionMapper;
 import org.example.storage.AerospikeCommands;
-import org.example.web.SampleResource;
 import org.example.web.SwaggerUiResource;
-import org.example.web.WalletResource;
+import org.example.web.TransactionResource;
 
 import javax.sql.DataSource;
 import java.util.Set;
@@ -57,15 +57,17 @@ public class Main extends Application<AppConfiguration> {
 
         environment.jersey().register(
                 injector.getInstance(
-                        SampleResource.class));
-
-        environment.jersey().register(
-                injector.getInstance(
-                        WalletResource.class));
-
-        environment.jersey().register(
-                injector.getInstance(
                         SwaggerUiResource.class));
+
+        environment.jersey().register(
+                injector.getInstance(
+                        TransactionResource.class));
+
+        // Exception mappers
+        environment.jersey().register(
+                injector.getInstance(ServiceExceptionMapper.class));
+        environment.jersey().register(
+                injector.getInstance(GenericExceptionMapper.class));
     }
 
     private void registerOpenApi(
@@ -101,8 +103,6 @@ public class Main extends Application<AppConfiguration> {
                     @Override
                     public void stop() {
 
-                        shutdownRabbitMq(injector);
-
                         shutdownAerospike(injector);
 
                         shutdownDataSource(injector);
@@ -112,27 +112,6 @@ public class Main extends Application<AppConfiguration> {
                 });
     }
 
-    private void shutdownRabbitMq(
-            Injector injector) {
-
-        try {
-
-            RabbitMqService rabbitMqService =
-                    injector.getInstance(
-                            RabbitMqService.class);
-
-            if (rabbitMqService != null) {
-                rabbitMqService.close();
-            }
-
-        } catch (Exception e) {
-
-            System.err.println(
-                    "Failed to shutdown RabbitMQ");
-
-            e.printStackTrace();
-        }
-    }
 
     private void shutdownAerospike(
             Injector injector) {

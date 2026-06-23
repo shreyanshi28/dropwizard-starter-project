@@ -30,24 +30,14 @@ database:
   idleTimeoutMs: 600000
   maxLifetimeMs: 1800000
 
-rabbitmq:
-  host: "localhost"
-  port: 5672
-  user: "guest"
-  password: "guest"
-
 aerospike:
   host: localhost
   port: 3000
 
   sets:
 
-    USER_CACHE:
+    IDEMPOTENCY_CACHE:
       namespace: test
-      setName: user_cache
+      setName: idempotency_cache
       ttlSeconds: 86400
 
-    ORDER_CACHE:
-      namespace: test
-      setName: order_cache
-      ttlSeconds: 3600

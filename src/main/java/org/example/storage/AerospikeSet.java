@@ -1,10 +1,7 @@
 package org.example.storage;
 
-import lombok.NoArgsConstructor;
-
-@NoArgsConstructor
+@lombok.NoArgsConstructor
 public final class AerospikeSet {
 
-    public static final String USER_CACHE =
-            "USER_CACHE";
+    public static final String IDEMPOTENCY_CACHE = "IDEMPOTENCY_CACHE";
 }

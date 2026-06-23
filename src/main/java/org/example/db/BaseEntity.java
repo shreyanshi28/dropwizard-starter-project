@@ -5,6 +5,8 @@ import lombok.Setter;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
 
 @Getter
 @Setter
@@ -14,9 +16,6 @@ public abstract class BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Version
-    private Long version;
 
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
@@ -29,7 +28,23 @@ public abstract class BaseEntity {
         Instant now = Instant.now();
         createdAt = now;
         updatedAt = now;
+        ZonedDateTime zonedDateTime =
+                ZonedDateTime.now(ZoneOffset.UTC);
+
+        this.partitionId =
+                String.format(
+                        "%04d%02d",
+                        zonedDateTime.getYear(),
+                        zonedDateTime.getMonthValue()
+                );
     }
+
+    @Column(
+            name = "partition_id",
+            nullable = false,
+            length = 6
+    )
+    private String partitionId;
 
     @PreUpdate
     protected void preUpdate() {
