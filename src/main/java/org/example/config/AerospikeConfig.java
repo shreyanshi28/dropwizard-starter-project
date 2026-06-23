@@ -1,9 +1,11 @@
 package org.example.config;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Data;
 
 import java.util.Map;
 
+@Data
 public class AerospikeConfig {
 
     @JsonProperty
@@ -15,15 +17,4 @@ public class AerospikeConfig {
     @JsonProperty
     private Map<String, AerospikeSetConfig> sets;
 
-    public String getHost() {
-        return host;
-    }
-
-    public int getPort() {
-        return port;
-    }
-
-    public Map<String, AerospikeSetConfig> getSets() {
-        return sets;
-    }
 }

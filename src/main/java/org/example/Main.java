@@ -13,6 +13,7 @@ import org.example.messaging.RabbitMqService;
 import org.example.storage.AerospikeCommands;
 import org.example.web.SampleResource;
 import org.example.web.SwaggerUiResource;
+import org.example.web.WalletResource;
 
 import javax.sql.DataSource;
 import java.util.Set;
@@ -57,6 +58,10 @@ public class Main extends Application<AppConfiguration> {
         environment.jersey().register(
                 injector.getInstance(
                         SampleResource.class));
+
+        environment.jersey().register(
+                injector.getInstance(
+                        WalletResource.class));
 
         environment.jersey().register(
                 injector.getInstance(
@@ -164,6 +169,13 @@ public class Main extends Application<AppConfiguration> {
 
                 ((HikariDataSource) dataSource)
                         .close();
+            }
+
+            try {
+                org.hibernate.SessionFactory sf = injector.getInstance(org.hibernate.SessionFactory.class);
+                if (sf != null) sf.close();
+            } catch (Exception ignored) {
+                // session factory may not be bound in all deployments
             }
 
         } catch (Exception e) {

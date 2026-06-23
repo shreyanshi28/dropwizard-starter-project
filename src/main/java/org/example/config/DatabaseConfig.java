@@ -1,7 +1,8 @@
 package org.example.config;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
+import lombok.Data;
+@Data
 public class DatabaseConfig {
 
     @JsonProperty
@@ -27,36 +28,4 @@ public class DatabaseConfig {
 
     @JsonProperty
     private long maxLifetimeMs = 1800000;
-
-    public String getUrl() {
-        return url;
-    }
-
-    public String getUser() {
-        return user;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public int getMaxPoolSize() {
-        return maxPoolSize;
-    }
-
-    public int getMinIdle() {
-        return minIdle;
-    }
-
-    public long getConnectionTimeoutMs() {
-        return connectionTimeoutMs;
-    }
-
-    public long getIdleTimeoutMs() {
-        return idleTimeoutMs;
-    }
-
-    public long getMaxLifetimeMs() {
-        return maxLifetimeMs;
-    }
 }

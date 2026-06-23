@@ -1,7 +1,9 @@
 package org.example.config;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Data;
 
+@Data
 public class RabbitMqConfig {
 
     @JsonProperty
@@ -16,19 +18,4 @@ public class RabbitMqConfig {
     @JsonProperty
     private String password;
 
-    public String getHost() {
-        return host;
-    }
-
-    public int getPort() {
-        return port;
-    }
-
-    public String getUser() {
-        return user;
-    }
-
-    public String getPassword() {
-        return password;
-    }
 }
